@@ -158,18 +158,8 @@
   outline-color: var(--fibre-yellow);
 }
 
-.contact-link {
-  display: inline-flex;
-  gap: 0.6rem;
-  align-items: center;
+.contact .linkedin-link {
   margin-top: 0.75rem;
-  padding-block: 0.4rem;
-}
-
-.contact-link svg {
-  width: 1.4rem;
-  height: 1.4rem;
-  fill: currentColor;
 }
 
 .copyright {
