@@ -81,22 +81,11 @@
   opacity: 0.35;
 }
 
-.role-work {
-  list-style: disc;
-  max-width: 42rem;
-  margin-top: 0.9rem;
-  padding-left: 1.1rem;
-}
-
-.role-work li + li {
-  margin-top: 0.45rem;
-}
-
 .role-tools {
   display: flex;
   flex-wrap: wrap;
   gap: 0.25rem 1rem;
-  margin-top: 1rem;
+  margin-top: 0.75rem;
   font-weight: 600;
   list-style: none;
 }
