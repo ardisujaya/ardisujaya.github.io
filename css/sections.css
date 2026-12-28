@@ -132,7 +132,7 @@
 .certifications {
   display: grid;
   gap: 1.5rem 2.5rem;
-  margin-block: 1.75rem;
+  margin-top: 1.75rem;
   list-style: none;
 }
 
