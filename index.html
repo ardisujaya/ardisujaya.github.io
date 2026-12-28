@@ -1,443 +1,262 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Ardi Sujaya — Site Reliability Engineer</title>
-<meta name="description" content="Ardi Sujaya — Site Reliability Engineer (SRE) with a background in NOC and System Administration.">
-<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><rect width=%22100%22 height=%22100%22 rx=%2222%22 fill=%22%23C1694A%22/><text x=%2250%22 y=%2266%22 font-size=%2258%22 font-family=%22Georgia,serif%22 fill=%22%23FBF5EC%22 text-anchor=%22middle%22>A</text></svg>">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
-<style>
-  :root{
-    --bg:#FBF5EC;
-    --bg-alt:#F3E8D8;
-    --card:#FFFCF6;
-    --text:#2B2420;
-    --text-muted:#6E6155;
-    --accent:#C1694A;
-    --accent-dark:#A8523A;
-    --border:#E7DAC5;
-  }
-
-  *{margin:0;padding:0;box-sizing:border-box;}
-
-  html{scroll-behavior:smooth;}
-
-  body{
-    background:var(--bg);
-    color:var(--text);
-    font-family:'Inter',system-ui,-apple-system,sans-serif;
-    line-height:1.6;
-    -webkit-font-smoothing:antialiased;
-  }
-
-  h1,h2,h3{
-    font-family:'Fraunces',Georgia,serif;
-    font-weight:600;
-    letter-spacing:-0.01em;
-  }
-
-  a{color:inherit;text-decoration:none;}
-
-  .container{
-    max-width:820px;
-    margin:0 auto;
-    padding-left:28px;
-    padding-right:28px;
-  }
-
-  /* Nav */
-  header{
-    position:sticky;
-    top:0;
-    z-index:10;
-    background:rgba(251,245,236,0.88);
-    backdrop-filter:blur(8px);
-    border-bottom:1px solid var(--border);
-  }
-  nav{
-    display:flex;
-    align-items:center;
-    justify-content:space-between;
-    padding:18px 28px;
-    max-width:820px;
-    margin:0 auto;
-  }
-  .logo{
-    font-family:'Fraunces',serif;
-    font-weight:600;
-    font-size:1.05rem;
-  }
-  .nav-links{
-    display:flex;
-    gap:28px;
-    font-size:0.92rem;
-    color:var(--text-muted);
-  }
-  .nav-links a:hover{color:var(--accent-dark);}
-
-  /* Hero */
-  .hero{
-    padding:96px 0 72px;
-  }
-  .hero .eyebrow{
-    color:var(--accent-dark);
-    font-size:0.85rem;
-    font-weight:600;
-    text-transform:uppercase;
-    letter-spacing:0.08em;
-    margin-bottom:18px;
-  }
-  .hero h1{
-    font-size:clamp(2.2rem,5vw,3.4rem);
-    line-height:1.12;
-    margin-bottom:18px;
-  }
-  .hero h1 span{color:var(--accent);}
-  .hero p{
-    font-size:1.08rem;
-    color:var(--text-muted);
-    max-width:560px;
-    margin-bottom:32px;
-  }
-  .btn{
-    display:inline-flex;
-    align-items:center;
-    gap:8px;
-    background:var(--accent);
-    color:#FFFCF6;
-    padding:12px 24px;
-    border-radius:999px;
-    font-weight:500;
-    font-size:0.95rem;
-    transition:background 0.2s ease, transform 0.2s ease;
-  }
-  .btn:hover{background:var(--accent-dark);transform:translateY(-1px);}
-
-  /* Sections */
-  section{padding:80px 0 64px;scroll-margin-top:84px;}
-  section + section{border-top:1px solid var(--border);}
-  .section-label{
-    color:var(--accent-dark);
-    font-size:0.8rem;
-    font-weight:600;
-    text-transform:uppercase;
-    letter-spacing:0.08em;
-    margin-bottom:12px;
-  }
-  section h2{
-    font-size:1.7rem;
-    margin-bottom:28px;
-  }
-
-  /* About */
-  .about p{
-    font-size:1.05rem;
-    color:var(--text-muted);
-    max-width:640px;
-  }
-  .about p + p{margin-top:16px;}
-
-  /* Experience timeline */
-  .timeline{
-    position:relative;
-    padding-left:28px;
-    border-left:2px solid var(--border);
-  }
-  .timeline-item{
-    position:relative;
-    padding-bottom:36px;
-  }
-  .timeline-item:last-child{padding-bottom:0;}
-  .timeline-item::before{
-    content:'';
-    position:absolute;
-    left:-34px;
-    top:4px;
-    width:10px;
-    height:10px;
-    border-radius:50%;
-    background:var(--accent);
-    border:3px solid var(--bg);
-    box-shadow:0 0 0 2px var(--accent);
-  }
-  .timeline-date{
-    font-size:0.82rem;
-    color:var(--accent-dark);
-    font-weight:600;
-    text-transform:uppercase;
-    letter-spacing:0.04em;
-    margin-bottom:6px;
-  }
-  .timeline-role{
-    font-family:'Fraunces',serif;
-    font-size:1.15rem;
-    font-weight:600;
-    margin-bottom:2px;
-  }
-  .timeline-company{
-    color:var(--text-muted);
-    font-size:0.95rem;
-    margin-bottom:10px;
-  }
-  .timeline-desc{
-    color:var(--text-muted);
-    font-size:0.98rem;
-    max-width:560px;
-  }
-
-  /* Skills */
-  .skills-grid{
-    display:grid;
-    grid-template-columns:1fr 1fr;
-    gap:20px;
-  }
-  .skill-card{
-    background:var(--card);
-    border:1px solid var(--border);
-    border-radius:14px;
-    padding:22px 24px;
-  }
-  .skill-card:last-child:nth-child(odd){grid-column:1 / -1;}
-  .skill-card h3{
-    font-size:1.02rem;
-    margin-bottom:8px;
-  }
-  .skill-card p{
-    color:var(--text-muted);
-    font-size:0.92rem;
-  }
-
-  /* Certifications */
-  .cert-list{
-    display:flex;
-    flex-direction:column;
-    gap:14px;
-  }
-  .cert-item{
-    display:flex;
-    align-items:baseline;
-    gap:14px;
-    padding:14px 18px;
-    background:var(--card);
-    border:1px solid var(--border);
-    border-radius:12px;
-  }
-  .cert-badge{
-    font-family:'Fraunces',serif;
-    font-weight:600;
-    color:var(--accent-dark);
-    font-size:0.85rem;
-    flex-shrink:0;
-  }
-  .cert-name{font-weight:500;font-size:0.98rem;}
-  .cert-name a{border-bottom:1px solid var(--border);transition:color 0.15s ease, border-color 0.15s ease;}
-  .cert-name a:hover{color:var(--accent-dark);border-color:var(--accent);}
-  .cert-issuer{color:var(--text-muted);font-size:0.85rem;}
-  .cert-note{
-    margin-top:16px;
-    color:var(--text-muted);
-    font-size:0.92rem;
-  }
-  .cert-note a{color:var(--accent-dark);font-weight:500;border-bottom:1px solid var(--accent);}
-
-  /* Contact */
-  .contact{
-    text-align:center;
-  }
-  .contact h2{margin-bottom:12px;}
-  .contact p{
-    color:var(--text-muted);
-    margin-bottom:28px;
-  }
-
-  footer{
-    padding:32px 0 48px;
-    text-align:center;
-    color:var(--text-muted);
-    font-size:0.85rem;
-  }
-
-  @media (max-width:600px){
-    nav{
-      flex-direction:column;
-      align-items:flex-start;
-      gap:12px;
-      padding:16px 20px;
-    }
-    .nav-links{
-      gap:8px 6px;
-      justify-content:space-between;
-      font-size:0.78rem;
-      flex-wrap:wrap;
-      width:100%;
-    }
-    .hero{padding:48px 0 48px;}
-    .skills-grid{grid-template-columns:1fr;}
-  }
-</style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Ardi Sujaya, Site Reliability Engineer</title>
+  <meta name="description" content="Ardi Sujaya is a Site Reliability Engineer working with Linux, virtualization, networks and monitoring.">
+  <meta property="og:title" content="Ardi Sujaya, Site Reliability Engineer">
+  <meta property="og:description" content="Experience, skills and certifications in Linux, virtualization, networks and monitoring.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://ardisujaya.id/">
+  <link rel="canonical" href="https://ardisujaya.id/">
+  <link rel="icon" href="images/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,400..800&display=swap">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/hero.css">
+  <link rel="stylesheet" href="css/sections.css">
+  <script type="module" src="js/main.js"></script>
 </head>
 <body>
+  <a class="skip-link" href="#main">Skip to content</a>
 
-<header>
-  <nav>
-    <a class="logo" href="#top">Ardi Sujaya</a>
-    <div class="nav-links">
-      <a href="#about">About</a>
-      <a href="#experience">Experience</a>
-      <a href="#skills">Skills</a>
-      <a href="#certifications">Certifications</a>
-      <a href="https://blog.ardisujaya.id/">Blog</a>
-      <a href="#contact">Contact</a>
+  <div class="masthead">
+    <header>
+      <nav class="site-nav container" aria-label="Main">
+        <a href="#experience">Experience</a>
+        <a href="#skills">Skills</a>
+        <a href="#certifications">Certifications</a>
+        <a href="https://blog.ardisujaya.id/">Blog</a>
+        <a href="#contact">Contact</a>
+      </nav>
+    </header>
+
+    <div class="hero container">
+      <div>
+        <h1>Ardi Sujaya</h1>
+        <p class="hero-role">Site Reliability Engineer</p>
+        <p class="hero-summary">I look after the servers, networks and monitoring behind hosting companies. I started in a network operations center in 2021, and I still like catching a problem before a customer does.</p>
+        <div class="hero-actions">
+          <a class="button" href="https://www.linkedin.com/in/ardisujaya/" target="_blank" rel="noopener">Message me on LinkedIn</a>
+          <a href="#experience">See my experience</a>
+        </div>
+      </div>
+
+      <section class="reroute" data-reroute data-route="a" aria-label="Rerouting demo">
+        <svg class="reroute-map" viewBox="0 0 480 250" role="img" aria-label="Customers connect to a core router, which reaches the internet through upstream A or upstream B.">
+          <path class="cable" d="M60 125H175"/>
+          <path class="cable" data-link="a" d="M175 125C215 125 215 45 285 45C355 45 355 125 415 125"/>
+          <path class="cable" data-link="b" d="M175 125C215 125 215 205 285 205C355 205 355 125 415 125"/>
+          <path class="traffic traffic-a" d="M60 125H175C215 125 215 45 285 45C355 45 355 125 415 125"/>
+          <path class="traffic traffic-b" d="M60 125H175C215 125 215 205 285 205C355 205 355 125 415 125"/>
+
+          <g class="node">
+            <rect x="4" y="103" width="96" height="44" rx="4"/>
+            <text x="52" y="130">Customers</text>
+          </g>
+          <g class="node">
+            <rect x="136" y="103" width="68" height="44" rx="4"/>
+            <text x="170" y="130">Router</text>
+          </g>
+          <g class="node node-upstream" data-link="a" data-toggle="a">
+            <rect x="233" y="23" width="104" height="44" rx="4"/>
+            <text x="285" y="50">Upstream A</text>
+          </g>
+          <g class="node node-upstream" data-link="b" data-toggle="b">
+            <rect x="233" y="183" width="104" height="44" rx="4"/>
+            <text x="285" y="210">Upstream B</text>
+          </g>
+          <g class="node">
+            <rect x="392" y="103" width="84" height="44" rx="4"/>
+            <text x="434" y="130">Internet</text>
+          </g>
+        </svg>
+        <p class="reroute-status" data-reroute-status aria-live="polite">When one upstream link fails, traffic moves to the other and customers stay online.</p>
+        <div class="reroute-controls" data-reroute-controls hidden>
+          <button type="button" data-toggle="a">Take down upstream A</button>
+          <button type="button" data-toggle="b">Take down upstream B</button>
+        </div>
+      </section>
     </div>
-  </nav>
-</header>
+  </div>
 
-<main id="top">
+  <main id="main">
+    <section id="experience" class="section container" data-experience>
+      <h2>Experience</h2>
+      <p class="section-intro">I moved from watching networks, to running servers, to building the checks that watch them.</p>
 
-  <section class="hero container">
-    <div class="eyebrow">Site Reliability Engineer</div>
-    <h1>Hi, I'm Ardi Sujaya. I keep <span>systems reliable</span>, from the ground up.</h1>
-    <p>From watching dashboards in a Network Operations Center to building and maintaining resilient infrastructure today — I've spent my career making sure systems stay up, incidents stay calm, and operations run smoothly.</p>
-    <a class="btn" href="#contact">Get in touch →</a>
-  </section>
+      <div class="tool-filter" data-tool-filter hidden>
+        <p id="tool-filter-label">Pick a tool to see where I used it.</p>
+        <div class="tool-filter-buttons" data-tool-buttons role="group" aria-labelledby="tool-filter-label"></div>
+        <p class="tool-filter-status" data-tool-status aria-live="polite"></p>
+      </div>
 
-  <section id="about" class="container about">
-    <div class="section-label">About</div>
-    <h2>A bit about my path</h2>
-    <p>I started out watching over networks and systems in a Network Operations Center, learning to spot problems before they became incidents. That grew into hands-on System Administration, then into Site Reliability Engineering, where uptime and calm incident response became second nature.</p>
-    <p>Today, as a Site Reliability Engineer, I focus on building and maintaining infrastructure that just works — combining operational discipline from my NOC roots with a reliability mindset.</p>
-  </section>
+      <ol class="employers">
+        <li class="employer">
+          <div>
+            <h3>Think Huge</h3>
+            <p class="employer-location">Remote</p>
+          </div>
+          <div class="roles">
+            <article class="role" data-role>
+              <h4>System Engineer</h4>
+              <p class="role-dates">Nov 2025 to present</p>
+              <ul class="role-work">
+                <li>Run high-availability virtualization infrastructure and respond to alerts from a Kubernetes platform.</li>
+                <li>Built a CheckMK check that compares the IP address assigned to each virtual server with the one it is really using, which catches duplicates before they cause an outage.</li>
+                <li>Extended CheckMK to report memory and hardware faults that monitoring could not see before.</li>
+                <li>Use Ansible to deploy those checks to every node.</li>
+              </ul>
+              <ul class="role-tools" data-tools aria-label="Tools used">
+                <li>SolusVM</li>
+                <li>Kubernetes</li>
+                <li>CheckMK</li>
+                <li>Ansible</li>
+              </ul>
+            </article>
+          </div>
+        </li>
 
-  <section id="experience" class="container">
-    <div class="section-label">Experience</div>
-    <h2>Where I've worked</h2>
-    <div class="timeline">
-      <div class="timeline-item">
-        <div class="timeline-date">November 2025 — Present</div>
-        <div class="timeline-role">System Engineer</div>
-        <div class="timeline-company">Think Huge · Remote</div>
-        <div class="timeline-desc">Building and maintaining infrastructure systems, with a focus on reliability and operational excellence.</div>
-      </div>
-      <div class="timeline-item">
-        <div class="timeline-date">January 2024 — October 2025</div>
-        <div class="timeline-role">System Administrator / SRE</div>
-        <div class="timeline-company">Hosting.com · Kuta</div>
-        <div class="timeline-desc">Owned system reliability and administration for hosting infrastructure, balancing uptime with proactive maintenance.</div>
-      </div>
-      <div class="timeline-item">
-        <div class="timeline-date">March 2022 — January 2024</div>
-        <div class="timeline-role">System Administrator</div>
-        <div class="timeline-company">Mitra Telemedia Manunggal · Denpasar</div>
-        <div class="timeline-desc">Managed and maintained systems and servers, transitioning from monitoring into hands-on administration.</div>
-      </div>
-      <div class="timeline-item">
-        <div class="timeline-date">March 2021 — February 2022</div>
-        <div class="timeline-role">Network Operations Center</div>
-        <div class="timeline-company">Mitra Telemedia Manunggal · Denpasar</div>
-        <div class="timeline-desc">Monitored network and system health, responded to incidents, and escalated issues to keep services online.</div>
-      </div>
+        <li class="employer">
+          <div>
+            <h3>Hosting.com</h3>
+            <p class="employer-location">Kuta</p>
+          </div>
+          <div class="roles">
+            <article class="role" data-role>
+              <h4>System Administrator / SRE</h4>
+              <p class="role-dates">Jan 2024 to Oct 2025</p>
+              <ul class="role-work">
+                <li>Monitored servers across several hosting brands and responded to alerts right away.</li>
+                <li>Added and scaled Proxmox cluster nodes as the infrastructure grew.</li>
+                <li>Diagnosed and fixed cPanel and Plesk problems to keep customer services stable.</li>
+              </ul>
+              <ul class="role-tools" data-tools aria-label="Tools used">
+                <li>Proxmox</li>
+                <li>Icinga</li>
+                <li>cPanel</li>
+                <li>Plesk</li>
+              </ul>
+            </article>
+          </div>
+        </li>
+
+        <li class="employer">
+          <div>
+            <h3>Mitra Telemedia Manunggal</h3>
+            <p class="employer-location">Denpasar</p>
+          </div>
+          <div class="roles">
+            <article class="role" data-role>
+              <h4>System Administrator</h4>
+              <p class="role-dates">Mar 2022 to Jan 2024</p>
+              <ul class="role-work">
+                <li>Wrote a Python script that moves traffic away from a failed upstream provider without anyone stepping in.</li>
+                <li>Built and maintained a Proxmox cluster for internal systems.</li>
+                <li>Managed company mail and DNS, and set up network monitoring for the team.</li>
+              </ul>
+              <ul class="role-tools" data-tools aria-label="Tools used">
+                <li>Python</li>
+                <li>BGP</li>
+                <li>Proxmox</li>
+                <li>BIND9</li>
+                <li>Zabbix</li>
+                <li>LibreNMS</li>
+                <li>Cacti</li>
+              </ul>
+            </article>
+
+            <article class="role" data-role>
+              <h4>Network Operations Center</h4>
+              <p class="role-dates">Mar 2021 to Feb 2022</p>
+              <ul class="role-work">
+                <li>Helped run an internet provider's core network and responded to incidents.</li>
+                <li>Migrated core network infrastructure to Juniper hardware.</li>
+                <li>Rerouted traffic to backup providers during upstream outages.</li>
+              </ul>
+              <ul class="role-tools" data-tools aria-label="Tools used">
+                <li>BGP</li>
+                <li>Juniper</li>
+                <li>MikroTik</li>
+              </ul>
+            </article>
+          </div>
+        </li>
+      </ol>
+    </section>
+
+    <section id="skills" class="section container">
+      <h2>Skills</h2>
+      <dl class="skills">
+        <div class="skill">
+          <dt>Linux</dt>
+          <dd>RHEL/CentOS and Ubuntu/Debian: systemd, storage and LVM, user management, and performance tuning under production load.</dd>
+        </div>
+        <div class="skill">
+          <dt>Networking</dt>
+          <dd>Routing, switching and troubleshooting on Cisco, Juniper and MikroTik.</dd>
+        </div>
+        <div class="skill">
+          <dt>Monitoring</dt>
+          <dd>Monitoring and alerting with CheckMK, Icinga, LibreNMS and Cacti.</dd>
+        </div>
+        <div class="skill">
+          <dt>Automation</dt>
+          <dd>Bash and Python scripting, Ansible for configuration management, and some Windows scripting.</dd>
+        </div>
+        <div class="skill">
+          <dt>Platforms</dt>
+          <dd>Proxmox and SolusVM virtualization, Kubernetes, and cPanel and Plesk hosting.</dd>
+        </div>
+      </dl>
+    </section>
+
+    <section id="certifications" class="section container">
+      <h2>Certifications</h2>
+      <p class="section-intro">Each one links to its certificate.</p>
+      <ul class="certifications">
+        <li>
+          <a href="https://www.credly.com/badges/843f9ea4-4582-4b34-be86-6de1699d0734/linked_in_profile" target="_blank" rel="noopener">Linux Foundation Certified System Administrator (LFCS)</a>
+          <span>The Linux Foundation, 2026</span>
+        </li>
+        <li>
+          <a href="https://www.credly.com/badges/aa08c045-7411-43ef-8694-5e37c08e4b83/linked_in_profile" target="_blank" rel="noopener">Juniper Networks Certified Associate, Junos (JNCIA)</a>
+          <span>Juniper Networks, 2025</span>
+        </li>
+        <li>
+          <a href="https://www.credly.com/badges/5fe7b276-62a7-4f52-a445-bedc92dc64a0/linked_in_profile" target="_blank" rel="noopener">AWS Academy Graduate, Cloud Foundations</a>
+          <span>AWS Academy, 2023</span>
+        </li>
+        <li>
+          <a href="https://www.credly.com/badges/29599df4-4949-4ca2-943b-99bccaa4d0bb?source=linked_in_profile" target="_blank" rel="noopener">CCNA: Enterprise Networking, Security, and Automation</a>
+          <span>Cisco, 2021</span>
+        </li>
+        <li>
+          <a href="https://www.coursera.org/account/accomplishments/specialization/certificate/BVTKY6E6CJ5A" target="_blank" rel="noopener">Architecting with Google Compute Engine</a>
+          <span>Google Cloud on Coursera, 2020</span>
+        </li>
+        <li>
+          <a href="https://www.dicoding.com/certificates/OQLZ90DYEZ5D" target="_blank" rel="noopener">Azure Cloud Developer</a>
+          <span>Dicoding, 2020</span>
+        </li>
+        <li>
+          <a href="https://mikrotik.com/training/certificates/b154847cda6d12b63c77" target="_blank" rel="noopener">MikroTik Certified Routing Engineer (MTCRE)</a>
+          <span>MikroTik, 2019</span>
+        </li>
+      </ul>
+      <p>There are a few more on my <a href="https://www.dicoding.com/users/ardisujaya/academies" target="_blank" rel="noopener">Dicoding</a> and <a href="https://www.credly.com/users/ardisujaya" target="_blank" rel="noopener">Credly</a> profiles.</p>
+    </section>
+  </main>
+
+  <footer id="contact" class="contact">
+    <div class="container">
+      <h2>Contact</h2>
+      <p>The best way to reach me is on LinkedIn.</p>
+      <a class="button" href="https://www.linkedin.com/in/ardisujaya/" target="_blank" rel="noopener">Message me on LinkedIn</a>
+      <p class="copyright">© 2026 Ardi Sujaya</p>
     </div>
-  </section>
-
-  <section id="skills" class="container">
-    <div class="section-label">Skills</div>
-    <h2>What I work with</h2>
-    <div class="skills-grid">
-      <div class="skill-card">
-        <h3>Linux Administration</h3>
-        <p>Multi-distro administration (RHEL/CentOS, Ubuntu/Debian) — systemd, storage/LVM, user management, and performance tuning under production load.</p>
-      </div>
-      <div class="skill-card">
-        <h3>Networking</h3>
-        <p>Routing and switching across Cisco, Juniper, and MikroTik platforms, with hands-on troubleshooting for enterprise networks.</p>
-      </div>
-      <div class="skill-card">
-        <h3>Monitoring & Observability</h3>
-        <p>Setting up monitoring and alerting with Icinga, Checkmk, and LibreNMS/Cacti to catch issues early.</p>
-      </div>
-      <div class="skill-card">
-        <h3>Scripting & Automation</h3>
-        <p>Bash and Python scripting, plus Ansible for configuration management. Some exposure to Windows scripting as well.</p>
-      </div>
-      <div class="skill-card">
-        <h3>Platforms & Virtualization</h3>
-        <p>Hands-on with cPanel/Plesk hosting panels, SolusVM, and Proxmox for virtualization and server management.</p>
-      </div>
-    </div>
-  </section>
-
-  <section id="certifications" class="container">
-    <div class="section-label">Certifications</div>
-    <h2>Credentials</h2>
-    <div class="cert-list">
-      <div class="cert-item">
-        <span class="cert-badge">LFCS</span>
-        <div>
-          <div class="cert-name"><a href="https://www.credly.com/badges/843f9ea4-4582-4b34-be86-6de1699d0734/linked_in_profile" target="_blank" rel="noopener">Linux Foundation Certified System Administrator</a></div>
-          <div class="cert-issuer">The Linux Foundation · 2026</div>
-        </div>
-      </div>
-      <div class="cert-item">
-        <span class="cert-badge">JNCIA</span>
-        <div>
-          <div class="cert-name"><a href="https://www.credly.com/badges/aa08c045-7411-43ef-8694-5e37c08e4b83/linked_in_profile" target="_blank" rel="noopener">Juniper Networks Certified Associate — Junos</a></div>
-          <div class="cert-issuer">Juniper Networks · 2025</div>
-        </div>
-      </div>
-      <div class="cert-item">
-        <span class="cert-badge">AWS</span>
-        <div>
-          <div class="cert-name"><a href="https://www.credly.com/badges/5fe7b276-62a7-4f52-a445-bedc92dc64a0/linked_in_profile" target="_blank" rel="noopener">AWS Academy Graduate — Cloud Foundations</a></div>
-          <div class="cert-issuer">AWS Academy · 2023</div>
-        </div>
-      </div>
-      <div class="cert-item">
-        <span class="cert-badge">CCNA</span>
-        <div>
-          <div class="cert-name"><a href="https://www.credly.com/badges/29599df4-4949-4ca2-943b-99bccaa4d0bb?source=linked_in_profile" target="_blank" rel="noopener">CCNA: Enterprise Networking, Security, and Automation</a></div>
-          <div class="cert-issuer">Cisco · 2021</div>
-        </div>
-      </div>
-      <div class="cert-item">
-        <span class="cert-badge">GCP</span>
-        <div>
-          <div class="cert-name"><a href="https://www.coursera.org/account/accomplishments/specialization/certificate/BVTKY6E6CJ5A" target="_blank" rel="noopener">Architecting with Google Compute Engine</a></div>
-          <div class="cert-issuer">Google Cloud · Coursera · 2020</div>
-        </div>
-      </div>
-      <div class="cert-item">
-        <span class="cert-badge">Azure</span>
-        <div>
-          <div class="cert-name"><a href="https://www.dicoding.com/certificates/OQLZ90DYEZ5D" target="_blank" rel="noopener">Azure Cloud Developer</a></div>
-          <div class="cert-issuer">Dicoding · 2020</div>
-        </div>
-      </div>
-      <div class="cert-item">
-        <span class="cert-badge">MTCRE</span>
-        <div>
-          <div class="cert-name"><a href="https://mikrotik.com/training/certificates/b154847cda6d12b63c77" target="_blank" rel="noopener">MikroTik Certified Routing Engineer</a></div>
-          <div class="cert-issuer">MikroTik · 2019</div>
-        </div>
-      </div>
-    </div>
-    <p class="cert-note">A few more certificates live on my <a href="https://www.dicoding.com/users/ardisujaya/academies" target="_blank" rel="noopener">Dicoding</a> and <a href="https://www.credly.com/users/ardisujaya" target="_blank" rel="noopener">Credly</a> profiles.</p>
-  </section>
-
-  <section id="contact" class="container contact">
-    <div class="section-label">Contact</div>
-    <h2>Let's connect</h2>
-    <p>The best way to reach me is on LinkedIn.</p>
-    <a class="btn" href="https://www.linkedin.com/in/ardisujaya/" target="_blank" rel="noopener">Connect on LinkedIn →</a>
-  </section>
-
-</main>
-
-<footer>
-  © 2026 Ardi Sujaya
-</footer>
-
+  </footer>
 </body>
 </html>

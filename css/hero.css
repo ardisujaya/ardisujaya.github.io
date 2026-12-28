@@ -1,0 +1,182 @@
+/* The yellow opening block: navigation, introduction and the rerouting demo. */
+
+.masthead {
+  background: var(--fibre-yellow);
+}
+
+.masthead :focus-visible {
+  outline-color: var(--ink);
+}
+
+.site-nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 1.75rem;
+  padding-block: 1.25rem;
+}
+
+.site-nav a {
+  padding-block: 0.35rem;
+  font-weight: 500;
+  text-decoration: none;
+}
+
+.site-nav a:hover {
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+}
+
+.hero {
+  display: grid;
+  gap: 2.5rem clamp(2rem, 5vw, 4.5rem);
+  align-items: center;
+  padding-block: clamp(2rem, 6vw, 4.5rem) clamp(3rem, 7vw, 5.5rem);
+}
+
+.hero h1 {
+  font-size: clamp(2.9rem, 7.5vw, 5rem);
+  font-stretch: 120%;
+  font-weight: 750;
+  letter-spacing: -0.03em;
+  line-height: 0.98;
+}
+
+.hero-role {
+  margin-top: 1rem;
+  font-size: clamp(1.25rem, 2.4vw, 1.55rem);
+  font-weight: 600;
+  line-height: 1.3;
+}
+
+.hero-summary {
+  max-width: 34rem;
+  margin-top: 1rem;
+}
+
+.hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem 1.5rem;
+  align-items: center;
+  margin-top: 1.75rem;
+}
+
+.button {
+  display: inline-block;
+  padding: 0.7rem 1.25rem;
+  border: 2px solid var(--ink);
+  border-radius: 0.3rem;
+  background: var(--ink);
+  color: var(--paper);
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.button:hover {
+  background: transparent;
+  color: var(--ink);
+}
+
+/* Rerouting demo */
+
+.reroute-map {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.reroute-map text {
+  fill: var(--ink);
+  font-size: 15px;
+  font-weight: 600;
+  text-anchor: middle;
+}
+
+.node rect {
+  fill: var(--paper);
+  stroke: var(--ink);
+  stroke-width: 2.5;
+}
+
+.cable {
+  fill: none;
+  stroke: var(--ink);
+  stroke-width: 2.5;
+  opacity: 0.35;
+}
+
+.traffic {
+  fill: none;
+  stroke: var(--ink);
+  stroke-width: 7;
+  stroke-linecap: round;
+  stroke-dasharray: 1 17;
+  visibility: hidden;
+  animation: traffic-flow 0.7s linear infinite;
+}
+
+@keyframes traffic-flow {
+  to {
+    stroke-dashoffset: -18;
+  }
+}
+
+.reroute[data-route="a"] .traffic-a,
+.reroute[data-route="b"] .traffic-b {
+  visibility: visible;
+}
+
+.reroute.is-interactive .node-upstream {
+  cursor: pointer;
+}
+
+.node-upstream.is-down rect {
+  fill: var(--fault);
+  stroke: var(--fault);
+}
+
+.node-upstream.is-down text {
+  fill: var(--paper);
+}
+
+.cable.is-down {
+  stroke: var(--fault);
+  stroke-dasharray: 7 7;
+  opacity: 1;
+}
+
+.reroute-status {
+  min-height: 6.4em;
+  margin-top: 1rem;
+}
+
+.reroute-controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+  margin-top: 0.5rem;
+}
+
+.reroute-controls button {
+  padding: 0.5rem 0.9rem;
+  border: 2px solid var(--ink);
+  border-radius: 0.3rem;
+  background: transparent;
+  font-size: 0.95rem;
+  font-weight: 600;
+}
+
+.reroute-controls button:hover {
+  background: var(--ink);
+  color: var(--paper);
+}
+
+@media (min-width: 56rem) {
+  .reroute-status {
+    min-height: 4.8em;
+  }
+
+  .hero {
+    grid-template-columns: 1fr 1fr;
+  }
+}
