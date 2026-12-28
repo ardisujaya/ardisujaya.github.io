@@ -1,7 +1,9 @@
 /* The yellow opening block: navigation, introduction and the rerouting demo. */
 
+/* The cables turn upwards at the right edge. Narrow screens have no margin for
+   that, so they start from the left of the image, where the cables run flat. */
 .masthead {
-  background: var(--fibre-yellow);
+  background: var(--fibre-yellow) url("../images/hero-cables.svg") left bottom no-repeat;
 }
 
 .masthead :focus-visible {
@@ -30,7 +32,7 @@
   display: grid;
   gap: 2.5rem clamp(2rem, 5vw, 4.5rem);
   align-items: center;
-  padding-block: clamp(2rem, 6vw, 4.5rem) clamp(3rem, 7vw, 5.5rem);
+  padding-block: clamp(2rem, 6vw, 4.5rem) clamp(7rem, 9vw, 8rem);
 }
 
 .hero h1 {
@@ -158,5 +160,11 @@
 
   .hero {
     grid-template-columns: 1fr 1fr;
+  }
+}
+
+@media (min-width: 80rem) {
+  .masthead {
+    background-position: right bottom;
   }
 }
