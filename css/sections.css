@@ -10,10 +10,6 @@
   color: var(--ink-soft);
 }
 
-.tool-hint {
-  margin-top: 1.5rem;
-}
-
 /* Employers, each with one or more roles */
 
 .employers {
@@ -44,29 +40,8 @@
   flex-wrap: wrap;
   gap: 0.25rem 1rem;
   margin-top: 0.75rem;
+  font-weight: 500;
   list-style: none;
-}
-
-.role-tools.is-interactive {
-  gap: 0.5rem;
-}
-
-.role-tools button {
-  padding: 0.35rem 0.75rem;
-  border: 1px solid var(--ink-soft);
-  border-radius: 0.3rem;
-  background: var(--paper);
-  font-size: 0.95rem;
-}
-
-.role-tools button:hover {
-  border-color: var(--ink);
-  box-shadow: inset 0 0 0 1px var(--ink);
-}
-
-.role-tools button[aria-pressed="true"] {
-  border-color: var(--ink);
-  background: var(--fibre-yellow);
 }
 
 /* Skills */
