@@ -9,6 +9,9 @@
   <meta property="og:description" content="Experience, skills and certifications in Linux, virtualization, networks and monitoring.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://ardisujaya.id/">
+  <meta property="og:image" content="https://ardisujaya.id/images/share.png">
+  <meta property="og:image:alt" content="Ardi Sujaya, Site Reliability Engineer">
+  <meta name="twitter:card" content="summary_large_image">
   <link rel="canonical" href="https://ardisujaya.id/">
   <link rel="icon" href="images/favicon.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -22,23 +25,40 @@
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
 
-  <div class="masthead">
-    <header>
-      <nav class="site-nav container" aria-label="Main">
-        <a href="#experience">Experience</a>
-        <a href="#skills">Skills</a>
-        <a href="#certifications">Certifications</a>
-        <a href="https://blog.ardisujaya.id/">Blog</a>
-        <a href="#contact">Contact</a>
-      </nav>
-    </header>
+  <header class="site-header">
+    <nav class="site-nav container" aria-label="Main">
+      <a href="#experience">Experience</a>
+      <a href="#skills">Skills</a>
+      <a href="#certifications">Certifications</a>
+      <a href="https://blog.ardisujaya.id/">Blog</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </header>
 
+  <div class="masthead">
     <div class="hero container">
       <div>
         <h1>Ardi Sujaya</h1>
         <p class="hero-role">Site Reliability Engineer</p>
         <p class="hero-summary">I look after the servers, networks and monitoring behind hosting companies. I started in a network operations center in 2021, and I still like catching a problem before a customer does.</p>
-        <p class="hero-action"><a href="#experience">See my experience</a></p>
+        <dl class="hero-facts">
+          <div>
+            <dt>Now</dt>
+            <dd>System Engineer at Think Huge</dd>
+          </div>
+          <div>
+            <dt>Experience</dt>
+            <dd>5+ years in hosting and networks</dd>
+          </div>
+          <div>
+            <dt>Based in</dt>
+            <dd>Bali, Indonesia</dd>
+          </div>
+          <div>
+            <dt>Certified</dt>
+            <dd>LFCS and JNCIA</dd>
+          </div>
+        </dl>
       </div>
 
       <section class="reroute" data-reroute data-route="a" aria-label="Rerouting demo">
@@ -84,11 +104,7 @@
       <h2>Experience</h2>
       <p class="section-intro">I moved from watching networks, to running servers, to building the checks that watch them.</p>
 
-      <div class="tool-filter" data-tool-filter hidden>
-        <p id="tool-filter-label">Pick a tool to see where I used it.</p>
-        <div class="tool-filter-buttons" data-tool-buttons role="group" aria-labelledby="tool-filter-label"></div>
-        <p class="tool-filter-status" data-tool-status aria-live="polite"></p>
-      </div>
+      <p class="tool-hint" data-tool-status aria-live="polite" hidden></p>
 
       <ol class="employers">
         <li class="employer">
@@ -97,7 +113,7 @@
             <p class="employer-location">Remote</p>
           </div>
           <div class="roles">
-            <article class="role" data-role>
+            <article class="role">
               <h4>System Engineer</h4>
               <p class="role-dates">Nov 2025 to present</p>
               <ul class="role-tools" data-tools aria-label="Tools used">
@@ -115,10 +131,10 @@
         <li class="employer">
           <div>
             <h3>Hosting.com</h3>
-            <p class="employer-location">Kuta</p>
+            <p class="employer-location">Kuta, Bali</p>
           </div>
           <div class="roles">
-            <article class="role" data-role>
+            <article class="role">
               <h4>System Administrator / SRE</h4>
               <p class="role-dates">Jan 2024 to Oct 2025</p>
               <ul class="role-tools" data-tools aria-label="Tools used">
@@ -134,10 +150,10 @@
         <li class="employer">
           <div>
             <h3>Mitra Telemedia Manunggal</h3>
-            <p class="employer-location">Denpasar</p>
+            <p class="employer-location">Denpasar, Bali</p>
           </div>
           <div class="roles">
-            <article class="role" data-role>
+            <article class="role">
               <h4>System Administrator</h4>
               <p class="role-dates">Mar 2022 to Jan 2024</p>
               <ul class="role-tools" data-tools aria-label="Tools used">
@@ -151,7 +167,7 @@
               </ul>
             </article>
 
-            <article class="role" data-role>
+            <article class="role">
               <h4>Network Operations Center</h4>
               <p class="role-dates">Mar 2021 to Feb 2022</p>
               <ul class="role-tools" data-tools aria-label="Tools used">

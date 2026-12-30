@@ -10,48 +10,14 @@
   color: var(--ink-soft);
 }
 
-/* Tool filter */
-
-.tool-filter {
-  margin-top: 1.75rem;
-}
-
-.tool-filter-buttons {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.5rem;
-  margin-top: 0.6rem;
-}
-
-.tool-filter button {
-  padding: 0.4rem 0.8rem;
-  border: 1px solid var(--ink-soft);
-  border-radius: 0.3rem;
-  background: var(--paper);
-  font-size: 0.95rem;
-}
-
-.tool-filter button:hover {
-  border-color: var(--ink);
-  box-shadow: inset 0 0 0 1px var(--ink);
-}
-
-.tool-filter button[aria-pressed="true"] {
-  border-color: var(--ink);
-  background: var(--fibre-yellow);
-  font-weight: 600;
-}
-
-.tool-filter-status {
-  min-height: 1.6em;
-  margin-top: 0.75rem;
-  color: var(--ink-soft);
+.tool-hint {
+  margin-top: 1.5rem;
 }
 
 /* Employers, each with one or more roles */
 
 .employers {
-  margin-top: 1rem;
+  margin-top: 1.5rem;
   list-style: none;
 }
 
@@ -73,26 +39,34 @@
   gap: 2.25rem;
 }
 
-.role {
-  transition: opacity 0.2s;
-}
-
-.role.is-dimmed {
-  opacity: 0.35;
-}
-
 .role-tools {
   display: flex;
   flex-wrap: wrap;
   gap: 0.25rem 1rem;
   margin-top: 0.75rem;
-  font-weight: 600;
   list-style: none;
 }
 
-.role-tools .is-match {
+.role-tools.is-interactive {
+  gap: 0.5rem;
+}
+
+.role-tools button {
+  padding: 0.35rem 0.75rem;
+  border: 1px solid var(--ink-soft);
+  border-radius: 0.3rem;
+  background: var(--paper);
+  font-size: 0.95rem;
+}
+
+.role-tools button:hover {
+  border-color: var(--ink);
+  box-shadow: inset 0 0 0 1px var(--ink);
+}
+
+.role-tools button[aria-pressed="true"] {
+  border-color: var(--ink);
   background: var(--fibre-yellow);
-  box-shadow: 0 0 0 0.25rem var(--fibre-yellow);
 }
 
 /* Skills */
